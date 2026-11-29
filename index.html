@@ -1,115 +1,723 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ClassNotes Uganda</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClassNotes UG | Study Smarter</title>
+<meta name="description" content="ClassNotes UG - Study notes and learning resources for Ugandan secondary school students S1-S6.">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap');
-:root{--blue:#3158e8;--dark:#14213d;--muted:#738099;--bg:#f5f7fc;--border:#e8edf5}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--dark);font-family:'DM Sans',sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}.site{max-width:1100px;margin:auto}
-.header{background:white;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--border)}
-.brand{display:flex;align-items:center;gap:10px}.brand-icon{background:#edf1ff;padding:11px;border-radius:13px;font-size:23px}
-.brand h2{margin:0;font-family:Manrope,sans-serif;font-size:20px;font-weight:800}.brand h2 span{color:var(--blue)}.brand small{display:block;color:#8b96aa;font-size:9px;letter-spacing:1.1px;margin-top:3px}
-.admin-btn{border:1px solid var(--border);background:white;color:var(--dark);padding:10px 13px;border-radius:11px;font-weight:700}
-.hero{background:linear-gradient(140deg,#142b76,#3158e8 75%,#6485ff);color:white;padding:38px 23px 25px;border-radius:0 0 25px 25px;overflow:hidden}
-.hero-tag{display:inline-block;border:1px solid #ffffff45;background:#ffffff16;padding:8px 12px;border-radius:30px;font-size:10px;letter-spacing:1.5px}
-.hero h1{font-family:Manrope,sans-serif;font-size:43px;line-height:1.13;margin:24px 0 13px;font-weight:800}.hero h1 span{color:#aebfff}
-.hero>p{color:#dce5ff;font-size:14px;line-height:1.8;max-width:430px}.hero-button{border:none;background:white;color:var(--blue);font-weight:700;padding:14px 19px;border-radius:12px;margin-top:12px}
-.hero-stats{display:flex;gap:34px;margin-top:35px;padding-top:22px;border-top:1px solid #ffffff25}.hero-stats div{display:flex;flex-direction:column;gap:5px}.hero-stats strong{font-size:19px}.hero-stats small{color:#c6d3ff;font-size:11px}
-.library{padding:35px 19px}.section-title{margin-bottom:20px}.eyebrow{color:var(--blue);font-size:10px;font-weight:700;letter-spacing:1.5px}
-.section-title h2{font-family:Manrope,sans-serif;font-size:26px;margin:8px 0}.section-title p{font-size:13px;color:var(--muted)}
-.search-box{display:flex;align-items:center;gap:10px;background:white;padding:0 15px;border:1px solid var(--border);border-radius:14px;height:52px}.search-box input{width:100%;border:none;outline:none;background:transparent}
-.class-filters{display:flex;overflow-x:auto;gap:8px;padding:18px 0 7px}.class-btn{border:1px solid var(--border);background:white;padding:10px 17px;border-radius:10px;color:#66738a;font-weight:700;flex-shrink:0}.class-btn.active{background:var(--blue);color:white;border-color:var(--blue)}
-.subject-row{margin-top:9px}.subject-row select{width:100%;background:white;border:1px solid var(--border);border-radius:11px;padding:12px;color:var(--dark)}
-.results-info{color:var(--muted);font-size:12px;margin-top:20px}.notes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:13px}
-.note-card{background:white;padding:15px;border:1px solid var(--border);border-radius:17px;box-shadow:0 5px 15px #14213d05;overflow:hidden}.card-icon{width:43px;height:43px;background:#eef2ff;display:grid;place-items:center;border-radius:12px;font-size:22px}
-.note-card h3{font-size:14px;line-height:1.5;margin:13px 0 7px}.note-card p{color:var(--muted);font-size:11px;line-height:1.7;margin:0;word-break:break-word}
-.card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}.tag{background:#edf1ff;color:var(--blue);padding:5px 7px;border-radius:6px;font-size:10px;font-weight:700}.tag.pdf{background:#fff0ee;color:#dd5143}
-.card-button{width:100%;background:var(--blue);color:white;border:none;padding:11px;margin-top:14px;border-radius:10px;font-size:12px;font-weight:700}
-.empty-state{background:white;border:1px dashed #d9dfeb;border-radius:17px;padding:40px 15px;text-align:center;color:var(--muted);grid-column:1/-1}
-.features{padding:25px 20px 45px}.feature-grid{display:grid;gap:13px}.feature{background:white;border:1px solid var(--border);border-radius:17px;padding:20px}.feature-icon{font-size:25px}.feature h3{font-size:15px;margin:12px 0 6px}.feature p{color:var(--muted);font-size:12px;line-height:1.8}
-footer{background:#142b76;color:white;text-align:center;padding:30px 20px}.footer-brand{font-size:19px;font-weight:800}footer p{color:#c9d5ff;font-size:12px;margin:9px 0}.copyright{margin-top:20px;opacity:.7}
-.overlay{display:none;position:fixed;inset:0;background:#09152bbd;z-index:100;overflow-y:auto;padding:15px}.overlay.show{display:block}.modal{background:white;border-radius:21px;padding:23px 19px;margin:25px auto;max-width:600px;position:relative}.admin-modal{max-width:650px}
-.x-btn{float:right;border:none;background:#eff2f8;color:#39465e;width:36px;height:36px;border-radius:10px;font-size:16px}.modal-icon{width:49px;height:49px;background:#eef2ff;border-radius:14px;display:grid;place-items:center;font-size:23px;margin-bottom:13px}
-.modal h2{font-family:Manrope,sans-serif;font-size:23px;margin:6px 0}.modal>p{font-size:13px;color:var(--muted)}.login-modal{max-width:380px;margin-top:90px}
-.admin-heading{display:flex;gap:12px;align-items:center;margin-bottom:22px}.admin-heading .modal-icon{margin:0}.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0}.admin-stats div{background:#f4f6fc;border-radius:12px;padding:15px 10px;text-align:center}.admin-stats strong{display:block;font-size:20px;color:var(--blue)}.admin-stats small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
-.admin-tabs{display:flex;gap:7px;margin-bottom:20px}.tab{flex:1;padding:12px 5px;border:1px solid var(--border);background:white;border-radius:10px;font-size:12px;font-weight:700}.tab.active{background:var(--blue);color:white}
-.modal label{display:block;font-size:12px;font-weight:700;margin:16px 0 7px}.modal input,.modal select,.modal textarea{width:100%;padding:12px;border:1px solid #dfe5ef;border-radius:10px;outline:none;background:white}.modal textarea{resize:vertical}.modal input:focus,.modal select:focus,.modal textarea:focus{border-color:var(--blue)}
-.primary{border:none;background:var(--blue);color:white;padding:13px;border-radius:11px;font-weight:700;margin-top:17px}.full{width:100%}.hint{font-size:11px!important;color:#8b96aa!important;margin-top:9px}.hidden{display:none!important}
-.logout-btn{width:100%;margin-top:25px;background:#fff1f1;color:#ce4141;border:none;padding:12px;border-radius:11px;font-weight:700}
-.manage-item{padding:13px;border:1px solid var(--border);border-radius:12px;margin:10px 0}.manage-item h4{margin:0 0 5px;font-size:13px}.manage-item p{color:var(--muted);font-size:11px;margin:5px 0}.delete-btn{background:#fff0f0;color:#cf4141;border:none;padding:8px 11px;border-radius:8px;margin-top:8px;font-size:11px;font-weight:700}
-.view-modal{max-width:720px}.view-content{padding-top:20px}.view-content h2{margin:15px 0}.view-content h3{margin-top:20px}.view-content p{font-size:14px;line-height:1.9}.view-content ul{padding-left:22px;line-height:1.9}
-.download-btn{display:inline-block;background:#eaf0ff;color:var(--blue);text-decoration:none;border:none;padding:12px 15px;border-radius:10px;font-weight:700;font-size:12px;margin:10px 0}
-.toast{display:none;position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#14213d;color:white;padding:14px 18px;border-radius:12px;font-size:13px;z-index:999;width:max-content;max-width:90%}.toast.show{display:block}
-@media(min-width:700px){.hero{padding:65px 55px 35px}.hero h1{font-size:60px}.library{padding:45px}.notes-grid{grid-template-columns:repeat(3,1fr);gap:18px}.feature-grid{grid-template-columns:repeat(3,1fr)}.features{padding:35px}}
+:root{
+  --blue:#1646d3;
+  --dark:#14213d;
+  --light:#f4f7ff;
+  --white:#ffffff;
+  --green:#14a76c;
+  --border:#e2e8f0;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--dark);
+}
+header{
+  background:linear-gradient(135deg,#153bb4,#2563eb);
+  color:white;
+  padding:24px 18px 35px;
+}
+.topbar{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.logo{
+  font-size:22px;
+  font-weight:900;
+}
+.logo span{color:#b9d3ff}
+.admin-btn{
+  background:white;
+  color:var(--blue);
+  border:0;
+  padding:10px 15px;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.hero{
+  max-width:1100px;
+  margin:35px auto 0;
+}
+.hero h1{
+  font-size:clamp(28px,6vw,45px);
+  margin:0 0 12px;
+}
+.hero p{
+  line-height:1.6;
+  max-width:600px;
+  color:#e5edff;
+}
+.searchbox{
+  margin-top:22px;
+  max-width:650px;
+}
+.searchbox input{
+  width:100%;
+  padding:16px;
+  border-radius:12px;
+  border:none;
+  outline:none;
+  font-size:16px;
+}
+main{
+  max-width:1100px;
+  margin:25px auto;
+  padding:0 15px;
+}
+.section-title{
+  font-size:22px;
+  margin:20px 0 15px;
+}
+.class-grid{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:10px;
+}
+.class-btn{
+  border:1px solid var(--border);
+  background:white;
+  border-radius:12px;
+  padding:17px 5px;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+  color:var(--dark);
+}
+.class-btn.active{
+  background:var(--blue);
+  color:white;
+  border-color:var(--blue);
+}
+.subject-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:15px 0 25px;
+}
+.subject-btn{
+  border:1px solid var(--border);
+  background:white;
+  padding:10px 14px;
+  border-radius:30px;
+  cursor:pointer;
+}
+.subject-btn.active{
+  background:#dbeafe;
+  color:var(--blue);
+  border-color:#93c5fd;
+  font-weight:bold;
+}
+.notes-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:15px;
+}
+.note-card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:18px;
+  box-shadow:0 3px 12px #12203d08;
+}
+.note-card h3{
+  margin:12px 0;
+  line-height:1.4;
+}
+.note-meta{
+  font-size:13px;
+  color:#64748b;
+}
+.tag{
+  display:inline-block;
+  background:#eaf0ff;
+  color:#1646d3;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+}
+.note-content{
+  line-height:1.65;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  margin:14px 0;
+  font-size:14px;
+}
+.card-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.action-btn{
+  border:0;
+  padding:10px 12px;
+  border-radius:9px;
+  cursor:pointer;
+  background:#eaf0ff;
+  color:var(--blue);
+  font-weight:bold;
+}
+.delete-btn{
+  background:#fee2e2;
+  color:#b91c1c;
+}
+.empty{
+  background:white;
+  border:1px dashed #cbd5e1;
+  padding:35px 15px;
+  border-radius:14px;
+  text-align:center;
+  color:#64748b;
+}
+footer{
+  text-align:center;
+  padding:30px 15px;
+  color:#64748b;
+  font-size:14px;
+}
+.panel{
+  display:none;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:20px;
+  margin:20px 0;
+}
+.panel.show{display:block}
+.panel h2{margin-top:0}
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd5e1;
+  border-radius:9px;
+  font:inherit;
+  margin:5px 0 12px;
+}
+textarea{
+  min-height:150px;
+  resize:vertical;
+}
+.primary-btn{
+  border:0;
+  background:var(--blue);
+  color:white;
+  padding:13px 18px;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.cancel-btn{
+  border:0;
+  background:#e2e8f0;
+  color:#334155;
+  padding:13px 18px;
+  border-radius:10px;
+  cursor:pointer;
+}
+.notice{
+  background:#fffbeb;
+  color:#92400e;
+  border-radius:10px;
+  padding:12px;
+  margin:12px 0;
+  font-size:14px;
+  line-height:1.5;
+}
+#adminArea{display:none}
+#adminArea.show{display:block}
+@media(max-width:600px){
+  .class-grid{grid-template-columns:repeat(3,1fr)}
+  .form-grid{grid-template-columns:1fr}
+  header{padding-top:18px}
+  .hero{margin-top:25px}
+}
 </style>
 </head>
 <body>
-<div class="site">
-<header class="header"><div class="brand"><div class="brand-icon">📚</div><div><h2>ClassNotes <span>UG</span></h2><small>LEARN • REVISE • SUCCEED</small></div></div><button class="admin-btn" onclick="openAdmin()">⚙ Admin</button></header>
-<section class="hero"><div class="hero-tag">YOUR DIGITAL LIBRARY</div><h1>Knowledge is<br><span>your power.</span></h1><p>Access notes, revision materials and learning resources for secondary school.</p><button onclick="document.getElementById('library').scrollIntoView({behavior:'smooth'})" class="hero-button">Explore Notes ↓</button><div class="hero-stats"><div><strong>S1–S6</strong><small>Classes</small></div><div><strong>24/7</strong><small>Access</small></div><div><strong>FREE</strong><small>Learning</small></div></div></section>
-<section class="library" id="library"><div class="section-title"><span class="eyebrow">STUDENT LIBRARY</span><h2>Find your notes</h2><p>Choose your class and explore study materials.</p></div><div class="search-box"><span>🔍</span><input id="search" placeholder="Search subject, topic or note..." oninput="renderNotes()"></div><div class="class-filters"><button class="class-btn active" onclick="chooseClass('All',this)">All</button><button class="class-btn" onclick="chooseClass('S1',this)">S1</button><button class="class-btn" onclick="chooseClass('S2',this)">S2</button><button class="class-btn" onclick="chooseClass('S3',this)">S3</button><button class="class-btn" onclick="chooseClass('S4',this)">S4</button><button class="class-btn" onclick="chooseClass('S5',this)">S5</button><button class="class-btn" onclick="chooseClass('S6',this)">S6</button></div><div class="subject-row"><select id="subjectFilter" onchange="renderNotes()"><option value="All">All Subjects</option></select></div><div class="results-info" id="resultsInfo"></div><div id="notesGrid" class="notes-grid"></div></section>
-<section class="features"><div class="section-title"><span class="eyebrow">WHY CLASSNOTES?</span><h2>Study without limits</h2></div><div class="feature-grid"><div class="feature"><div class="feature-icon">📖</div><h3>Quality Notes</h3><p>Access learning materials organised by class and subject.</p></div><div class="feature"><div class="feature-icon">📱</div><h3>Mobile Friendly</h3><p>Learn using your smartphone, tablet or computer.</p></div><div class="feature"><div class="feature-icon">📥</div><h3>Download</h3><p>Download PDF resources for offline reading.</p></div></div></section>
-<footer><div class="footer-brand">📚 ClassNotes UG</div><p>Your learning journey starts here.</p><p class="copyright">© 2026 ClassNotes Uganda</p></footer>
-</div>
-<div class="overlay" id="loginModal"><div class="modal login-modal"><button class="x-btn" onclick="closeLogin()">✕</button><div class="modal-icon">🔐</div><h2>Admin Login</h2><p>Enter administrator PIN.</p><input type="password" id="adminPin" placeholder="Enter PIN" maxlength="20"><button class="primary full" onclick="loginAdmin()">Login</button><p class="hint">Demo PIN: 1234</p></div></div>
-<div class="overlay" id="adminModal"><div class="modal admin-modal"><button class="x-btn" onclick="closeAdmin()">✕</button><div class="admin-heading"><div class="modal-icon">🛠️</div><div><span class="eyebrow">CONTROL PANEL</span><h2>Admin Dashboard</h2></div></div><div class="admin-stats"><div><strong id="totalNotes">0</strong><small>Notes</small></div><div><strong id="totalSubjects">0</strong><small>Subjects</small></div><div><strong>6</strong><small>Classes</small></div></div><div class="admin-tabs"><button class="tab active" onclick="adminTab('add',this)">＋ Add Notes</button><button class="tab" onclick="adminTab('manage',this)">Manage Notes</button></div><div id="addTab"><h3>Add Learning Material</h3><form id="noteForm"><label>Note title</label><input id="noteTitle" required placeholder="e.g. Introduction to Cell Biology"><label>Class</label><select id="noteClass"><option>S1</option><option>S2</option><option>S3</option><option>S4</option><option>S5</option><option>S6</option></select><label>Subject</label><input id="noteSubject" required placeholder="e.g. Biology"><label>Topic</label><input id="noteTopic" placeholder="e.g. Cell structure"><label>Description</label><textarea id="noteDescription" placeholder="Brief description"></textarea><label>Written notes (optional)</label><textarea id="noteText" rows="6" placeholder="Write notes here..."></textarea><label>Upload PDF (optional)</label><input type="file" id="noteFile" accept=".pdf,application/pdf"><p class="hint">Add written notes, PDF, or both. PDF max 25MB.</p><button class="primary full" type="submit">Save Notes</button></form></div><div id="manageTab" class="hidden"><h3>Manage Learning Materials</h3><div id="manageList"></div></div><button class="logout-btn" onclick="logoutAdmin()">Log Out</button></div></div>
-<div class="overlay" id="viewModal"><div class="modal view-modal"><button class="x-btn" onclick="closeView()">✕</button><div id="viewContent"></div></div></div><div id="toast" class="toast"></div>
+
+<header>
+  <div class="topbar">
+    <div class="logo">📚 ClassNotes <span>UG</span></div>
+    <button class="admin-btn" onclick="adminLogin()">⚙ Admin</button>
+  </div>
+
+  <div class="hero">
+    <h1>Study smarter.<br>Achieve more.</h1>
+    <p>Your learning library for Uganda's secondary school students.
+       Find notes, revise subjects and prepare for exams.</p>
+
+    <div class="searchbox">
+      <input id="searchInput" type="search"
+        placeholder="🔎 Search notes, topics or subjects..."
+        oninput="renderNotes()">
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="adminArea">
+    <div class="panel show">
+      <h2>⚙ Admin Dashboard</h2>
+      <p>Add learning materials to the ClassNotes UG library.</p>
+
+      <div class="notice">
+        Important: notes and PDFs added here are stored in this browser
+        only. They will not automatically appear on other people's devices.
+      </div>
+
+      <form id="noteForm">
+        <div class="form-grid">
+          <div>
+            <label>Class</label>
+            <select id="noteClass" required>
+              <option value="S1">Senior 1</option>
+              <option value="S2">Senior 2</option>
+              <option value="S3">Senior 3</option>
+              <option value="S4">Senior 4</option>
+              <option value="S5">Senior 5</option>
+              <option value="S6">Senior 6</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Subject</label>
+            <input id="noteSubject" placeholder="e.g. Biology" required>
+          </div>
+        </div>
+
+        <label>Note title</label>
+        <input id="noteTitle" placeholder="e.g. Nutrition in plants" required>
+
+        <label>Notes / explanation</label>
+        <textarea id="noteContent"
+          placeholder="Write the notes here..."></textarea>
+
+        <label>Attach PDF (optional)</label>
+        <input id="notePDF" type="file" accept=".pdf,application/pdf">
+
+        <button class="primary-btn" type="submit">➕ Save Note</button>
+        <button class="cancel-btn" type="button" onclick="closeAdmin()">Close Admin</button>
+      </form>
+    </div>
+  </section>
+
+  <h2 class="section-title">Choose your class</h2>
+  <div class="class-grid">
+    <button class="class-btn active" onclick="chooseClass('S1',this)">S1</button>
+    <button class="class-btn" onclick="chooseClass('S2',this)">S2</button>
+    <button class="class-btn" onclick="chooseClass('S3',this)">S3</button>
+    <button class="class-btn" onclick="chooseClass('S4',this)">S4</button>
+    <button class="class-btn" onclick="chooseClass('S5',this)">S5</button>
+    <button class="class-btn" onclick="chooseClass('S6',this)">S6</button>
+  </div>
+
+  <h2 class="section-title" id="subjectHeading">Subjects</h2>
+  <div class="subject-row" id="subjectList"></div>
+
+  <h2 class="section-title" id="notesHeading">Available Notes</h2>
+  <div class="notes-grid" id="notesList"></div>
+</main>
+
+<footer>
+  <strong>ClassNotes UG</strong><br>
+  Education for everyone. Learn • Revise • Succeed<br>
+  © 2026 ClassNotes UG
+</footer>
+
 <script>
-const ADMIN_PIN="1234", STORAGE_KEY="classnotes_uganda_notes_v2", DB_NAME="ClassNotesFiles", DB_STORE="pdfs";
-let currentClass="All",adminLoggedIn=false,currentTab="add";
-const starterNotes=[
-{id:"sample1",title:"Introduction to Biology",className:"S1",subject:"Biology",topic:"Living Organisms",description:"Learn the characteristics of living things.",text:"BIOLOGY\\n\\nBiology is the scientific study of living organisms.\\n\\nCHARACTERISTICS OF LIVING THINGS\\n\\n1. Movement\\nLiving things can change their position or move parts of their bodies.\\n\\n2. Respiration\\nLiving things release energy from food.\\n\\n3. Sensitivity\\nLiving things respond to changes in their environment.\\n\\n4. Growth\\nLiving things increase in size and complexity.\\n\\n5. Reproduction\\nLiving things produce offspring.\\n\\n6. Excretion\\nLiving things remove waste products from their bodies.\\n\\n7. Nutrition\\nLiving things obtain food for energy and growth.",fileId:null,created:"Sample material"},
-{id:"sample2",title:"Introduction to Mathematics",className:"S1",subject:"Mathematics",topic:"Basic Operations",description:"Addition, subtraction, multiplication and division.",text:"MATHEMATICS\\n\\nMathematics is the study of numbers, shapes, quantities and patterns.\\n\\nBASIC OPERATIONS\\n\\nAddition (+): 12 + 8 = 20\\nSubtraction (-): 15 - 5 = 10\\nMultiplication (×): 6 × 4 = 24\\nDivision (÷): 20 ÷ 5 = 4",fileId:null,created:"Sample material"},
-{id:"sample3",title:"Introduction to Chemistry",className:"S2",subject:"Chemistry",topic:"Matter",description:"Understand matter and its different states.",text:"CHEMISTRY\\n\\nChemistry is the study of matter, its composition, properties and changes.\\n\\nMATTER\\nMatter is anything that has mass and occupies space.\\n\\nSTATES OF MATTER\\n\\n1. Solid - definite shape and volume.\\n2. Liquid - definite volume but takes the shape of its container.\\n3. Gas - no definite shape or volume.\\n\\nExamples: stone (solid), water (liquid), oxygen (gas).",fileId:null,created:"Sample material"},
-{id:"sample4",title:"Introduction to Physics",className:"S3",subject:"Physics",topic:"Motion",description:"Learn distance, time and speed.",text:"PHYSICS\\n\\nPhysics is the study of matter, energy and their interactions.\\n\\nSPEED\\nSpeed is distance travelled per unit time.\\n\\nFormula: Speed = Distance ÷ Time\\n\\nExample: A vehicle travels 100 metres in 20 seconds.\\nSpeed = 100 ÷ 20 = 5 metres per second.\\n\\nSI unit of speed: metres per second (m/s).",fileId:null,created:"Sample material"},
-{id:"sample5",title:"Parts of Speech",className:"S1",subject:"English",topic:"Grammar",description:"Learn nouns, verbs, adjectives and adverbs.",text:"ENGLISH GRAMMAR\\n\\n1. NOUN: names a person, place, animal or thing. Examples: teacher, Uganda, dog, book.\\n\\n2. VERB: expresses action or state. Examples: run, eat, sleep.\\n\\n3. ADJECTIVE: describes a noun. Examples: beautiful, tall, clever.\\n\\n4. ADVERB: modifies a verb, adjective or another adverb. Example: She walks slowly.\\n\\n5. PRONOUN: replaces a noun. Examples: he, she, it, they.\\n\\n6. PREPOSITION: shows relationships. Examples: in, on, under, beside.",fileId:null,created:"Sample material"},
-{id:"sample6",title:"Introduction to Geography",className:"S2",subject:"Geography",topic:"The Earth",description:"Explore physical and human geography.",text:"GEOGRAPHY\\n\\nGeography is the study of the Earth and its features.\\n\\nBRANCHES\\n1. Physical Geography - natural features and processes.\\n2. Human Geography - people and their activities.\\n\\nPhysical features include mountains, rivers, lakes, plateaus and valleys.\\n\\nImportance: understanding our environment, planning land use, studying weather and climate, and human activities.",fileId:null,created:"Sample material"}
+/* ============================
+   CLASSNOTES UG
+   ============================ */
+
+/* Change your admin PIN here */
+const ADMIN_PIN = "1234";
+
+const subjects = [
+  "Mathematics",
+  "English",
+  "Biology",
+  "Chemistry",
+  "Physics",
+  "History",
+  "Geography",
+  "Agriculture",
+  "ICT",
+  "CRE",
+  "IRE",
+  "Economics",
+  "Literature",
+  "Entrepreneurship",
+  "Kiswahili"
 ];
-function loadNotes(){try{const s=localStorage.getItem(STORAGE_KEY);if(s!==null)return JSON.parse(s);localStorage.setItem(STORAGE_KEY,JSON.stringify(starterNotes));return starterNotes}catch(e){return starterNotes}}
-let notes=loadNotes();
-function saveNotes(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(notes));return true}catch(e){showToast("Storage is full or unavailable.");return false}}
+
+let selectedClass = "S1";
+let selectedSubject = "All Subjects";
+let adminMode = false;
+
+const STORAGE_KEY = "classnotes_ug_notes_v2";
+const DB_NAME = "ClassNotesUG_PDFs";
+const DB_STORE = "pdfFiles";
+
+function getNotes(){
+  try{
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  }catch(error){
+    return [];
+  }
+}
+
+function saveNotes(notes){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(notes));
+}
+
+/* PDF storage database */
 function openDatabase(){
   return new Promise((resolve,reject)=>{
-    const r=indexedDB.open(DB_NAME,1);
+    const request = indexedDB.open(DB_NAME,1);
 
-    r.onupgradeneeded=e=>{
-      if(!e.target.result.objectStoreNames.contains(DB_STORE)){
-        e.target.result.createObjectStore(DB_STORE);
+    request.onupgradeneeded = event=>{
+      const db = event.target.result;
+      if(!db.objectStoreNames.contains(DB_STORE)){
+        db.createObjectStore(DB_STORE);
       }
     };
 
-    r.onsuccess=()=>resolve(r.result);
-    r.onerror=()=>reject(r.error);
+    request.onsuccess = ()=>resolve(request.result);
+    request.onerror = ()=>reject(request.error);
   });
-}{return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=e=>{if(!e.target.result.objectStoreNames.contains(DB_STORE))e.target.result.createObjectStore(DB_STORE)};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error})}
-async function savePDF(id,file){const db=await openDatabase();return new Promise((resolve,reject)=>{const t=db.transaction(DB_STORE,"readwrite");t.objectStore(DB_STORE).put(file,id);t.oncomplete=()=>{db.close();resolve(true)};t.onerror=()=>{db.close();reject(t.error)}})}
-async function getPDF(id){const db=await openDatabase();return new Promise((resolve,reject)=>{const r=db.transaction(DB_STORE,"readonly").objectStore(DB_STORE).get(id);r.onsuccess=()=>{db.close();resolve(r.result)};r.onerror=()=>{db.close();reject(r.error)}})}
-async function deletePDF(id){if(!id)return;const db=await openDatabase();return new Promise((resolve,reject)=>{const t=db.transaction(DB_STORE,"readwrite");t.objectStore(DB_STORE).delete(id);t.oncomplete=()=>{db.close();resolve()};t.onerror=()=>{db.close();reject(t.error)}})}
-function esc(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function formatText(v){return esc(v).replace(/\n/g,"<br>")}
-function iconFor(s){return({Mathematics:"📐",Biology:"🧬",Chemistry:"⚗️",Physics:"⚡",English:"📖",Geography:"🌍",History:"🏛️",Economics:"💰","Computer Studies":"💻",Agriculture:"🌱",Literature:"📝",Entrepreneurship:"📊"})[s]||"📚"}
-function chooseClass(c,b){currentClass=c;document.querySelectorAll(".class-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderNotes()}
-function updateSubjects(){const s=document.getElementById("subjectFilter"),old=s.value,subjects=[...new Set(notes.map(n=>n.subject).filter(Boolean))].sort();s.innerHTML='<option value="All">All Subjects</option>';subjects.forEach(x=>{const o=document.createElement("option");o.value=x;o.textContent=x;s.appendChild(o)});if(subjects.includes(old))s.value=old}
-function renderNotes(){updateSubjects();const q=document.getElementById("search").value.toLowerCase().trim(),sub=document.getElementById("subjectFilter").value;const filtered=notes.filter(n=>(currentClass==="All"||n.className===currentClass)&&(sub==="All"||n.subject===sub)&&[n.title,n.subject,n.topic,n.description,n.className].join(" ").toLowerCase().includes(q));document.getElementById("resultsInfo").textContent=filtered.length+" learning material(s) found";const g=document.getElementById("notesGrid");if(!filtered.length){g.innerHTML='<div class="empty-state"><div style="font-size:35px">📚</div><h3>No notes found</h3><p>Try a different search or class.</p></div>';return}g.innerHTML=filtered.map(n=>`<article class="note-card"><div class="card-icon">${iconFor(n.subject)}</div><h3>${esc(n.title)}</h3><p>${esc(n.description||n.topic||"Study material")}</p><div class="card-tags"><span class="tag">${esc(n.className)}</span><span class="tag">${esc(n.subject)}</span>${n.fileId?'<span class="tag pdf">📄 PDF</span>':""}</div><button class="card-button" onclick="viewNote('${n.id}')">Open Material →</button></article>`).join("")}
-function openAdmin(){if(adminLoggedIn)showDashboard();else{document.getElementById("loginModal").classList.add("show");document.getElementById("adminPin").value=""}}
-function closeLogin(){document.getElementById("loginModal").classList.remove("show")}
-function loginAdmin(){if(document.getElementById("adminPin").value===ADMIN_PIN){adminLoggedIn=true;closeLogin();showDashboard();showToast("Welcome, administrator!")}else showToast("Incorrect PIN. Try again.")}
-function showDashboard(){document.getElementById("adminModal").classList.add("show");updateAdminStats();showManageNotes();adminTab(currentTab)}
-function closeAdmin(){document.getElementById("adminModal").classList.remove("show")}
-function logoutAdmin(){adminLoggedIn=false;closeAdmin();showToast("You have logged out.")}
-function adminTab(tab,b){currentTab=tab;document.getElementById("addTab").classList.toggle("hidden",tab!=="add");document.getElementById("manageTab").classList.toggle("hidden",tab!=="manage");document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));const tabs=document.querySelectorAll(".tab");(b||tabs[tab==="add"?0:1]).classList.add("active");if(tab==="manage")showManageNotes()}
-document.getElementById("noteForm").addEventListener("submit",async function(e){e.preventDefault();if(!adminLoggedIn){showToast("Please log in first.");return}const title=document.getElementById("noteTitle").value.trim(),className=document.getElementById("noteClass").value,subject=document.getElementById("noteSubject").value.trim(),topic=document.getElementById("noteTopic").value.trim(),description=document.getElementById("noteDescription").value.trim(),text=document.getElementById("noteText").value.trim(),file=document.getElementById("noteFile").files[0];if(!title||!subject){showToast("Title and subject are required.");return}if(!text&&!file){showToast("Add written notes or upload PDF.");return}if(file&&file.type!=="application/pdf"){showToast("Please select a PDF file.");return}if(file&&file.size>25*1024*1024){showToast("PDF too large. Maximum 25MB.");return}const fileId=file?"pdf_"+Date.now()+"_"+Math.random().toString(36).slice(2):null;try{if(file)await savePDF(fileId,file);const newNote={id:"note_"+Date.now(),title,className,subject,topic,description,text,fileId,fileName:file?file.name:"",created:new Date().toLocaleDateString()};notes.unshift(newNote);if(!saveNotes()){notes.shift();if(fileId)await deletePDF(fileId);return}this.reset();renderNotes();updateAdminStats();showManageNotes();showToast("Material successfully added!")}catch(err){console.error(err);showToast("Could not save material. Try again.")}});
-function updateAdminStats(){document.getElementById("totalNotes").textContent=notes.length;document.getElementById("totalSubjects").textContent=new Set(notes.map(n=>n.subject)).size}
-function showManageNotes(){const l=document.getElementById("manageList");if(!notes.length){l.innerHTML="<p>No notes available.</p>";return}l.innerHTML=notes.map(n=>`<div class="manage-item"><h4>${esc(n.title)}</h4><p>${esc(n.className)} • ${esc(n.subject)}</p>${n.fileId?"<p>📄 PDF attached</p>":""}<button class="delete-btn" onclick="removeNote('${n.id}')">Delete Material</button></div>`).join("")}
-async function removeNote(id){if(!adminLoggedIn)return;const n=notes.find(x=>x.id===id);if(!n)return;if(!confirm("Delete this material permanently from this device?"))return;notes=notes.filter(x=>x.id!==id);if(!saveNotes())return;if(n.fileId)try{await deletePDF(n.fileId)}catch(e){console.error(e)}renderNotes();updateAdminStats();showManageNotes();showToast("Material deleted.")}
-async function viewNote(id){const n=notes.find(x=>x.id===id);if(!n)return;const c=document.getElementById("viewContent");c.innerHTML=`<div class="view-content"><span class="eyebrow">${esc(n.className)} • ${esc(n.subject)}</span><h2>${esc(n.title)}</h2>${n.topic?`<h3>Topic: ${esc(n.topic)}</h3>`:""}${n.description?`<p>${esc(n.description)}</p>`:""}${n.text?`<div style="margin-top:20px;line-height:1.9">${formatText(n.text)}</div>`:""}<div id="pdfArea"></div></div>`;document.getElementById("viewModal").classList.add("show");if(n.fileId){const p=document.getElementById("pdfArea");p.innerHTML="<p>Loading PDF...</p>";try{const f=await getPDF(n.fileId);if(!f){p.innerHTML="<p>PDF unavailable in this browser.</p>";return}const url=URL.createObjectURL(f);p.innerHTML=`<h3>Attached PDF</h3><p>${esc(n.fileName||"PDF Notes")}</p><a class="download-btn" href="${url}" target="_blank" rel="noopener">📖 Open PDF</a> <a class="download-btn" href="${url}" download="${esc(n.fileName||"notes.pdf")}">📥 Download PDF</a>`}catch(err){console.error(err);p.innerHTML="<p>Unable to load PDF.</p>"}}}
-function closeView(){document.getElementById("viewModal").classList.remove("show")}
-function showToast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2800)}
-["loginModal","adminModal","viewModal"].forEach(id=>document.getElementById(id).addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.classList.remove("show")}));
-renderNotes();updateAdminStats();
+}
+
+async function savePDF(id,file){
+  const db = await openDatabase();
+
+  return new Promise((resolve,reject)=>{
+    const transaction = db.transaction(DB_STORE,"readwrite");
+    transaction.objectStore(DB_STORE).put(file,id);
+
+    transaction.oncomplete = ()=>resolve();
+    transaction.onerror = ()=>reject(transaction.error);
+  });
+}
+
+async function getPDF(id){
+  const db = await openDatabase();
+
+  return new Promise((resolve,reject)=>{
+    const transaction = db.transaction(DB_STORE,"readonly");
+    const request = transaction.objectStore(DB_STORE).get(id);
+
+    request.onsuccess = ()=>resolve(request.result);
+    request.onerror = ()=>reject(request.error);
+  });
+}
+
+async function deletePDF(id){
+  if(!id)return;
+
+  const db = await openDatabase();
+
+  return new Promise((resolve,reject)=>{
+    const transaction = db.transaction(DB_STORE,"readwrite");
+    transaction.objectStore(DB_STORE).delete(id);
+
+    transaction.oncomplete = ()=>resolve();
+    transaction.onerror = ()=>reject(transaction.error);
+  });
+}
+
+/* Admin functions */
+function adminLogin(){
+  if(adminMode){
+    closeAdmin();
+    return;
+  }
+
+  const pin = prompt("Enter Admin PIN:");
+
+  if(pin === ADMIN_PIN){
+    adminMode = true;
+    document.getElementById("adminArea").classList.add("show");
+    alert("Admin access granted.");
+  }else if(pin !== null){
+    alert("Incorrect PIN.");
+  }
+}
+
+function closeAdmin(){
+  adminMode = false;
+  document.getElementById("adminArea").classList.remove("show");
+}
+
+/* Class selection */
+function chooseClass(className,button){
+  selectedClass = className;
+  selectedSubject = "All Subjects";
+
+  document.querySelectorAll(".class-btn").forEach(btn=>{
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  renderSubjects();
+  renderNotes();
+}
+
+/* Subject buttons */
+function renderSubjects(){
+  const container = document.getElementById("subjectList");
+  container.innerHTML = "";
+
+  const allButton = document.createElement("button");
+  allButton.className = "subject-btn active";
+  allButton.textContent = "All Subjects";
+  allButton.onclick = ()=>chooseSubject("All Subjects",allButton);
+  container.appendChild(allButton);
+
+  subjects.forEach(subject=>{
+    const button = document.createElement("button");
+    button.className = "subject-btn";
+    button.textContent = subject;
+    button.onclick = ()=>chooseSubject(subject,button);
+    container.appendChild(button);
+  });
+}
+
+function chooseSubject(subject,button){
+  selectedSubject = subject;
+
+  document.querySelectorAll(".subject-btn").forEach(btn=>{
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  renderNotes();
+}
+
+/* Display notes */
+function renderNotes(){
+  const container = document.getElementById("notesList");
+  const search = document.getElementById("searchInput").value
+    .toLowerCase().trim();
+
+  const notes = getNotes().filter(note=>{
+    const matchesClass = note.className === selectedClass;
+    const matchesSubject = selectedSubject === "All Subjects" ||
+      note.subject === selectedSubject;
+
+    const searchable = (
+      note.title + " " +
+      note.subject + " " +
+      note.content + " " +
+      note.className
+    ).toLowerCase();
+
+    return matchesClass && matchesSubject && searchable.includes(search);
+  });
+
+  document.getElementById("notesHeading").textContent =
+    "Available Notes — " + selectedClass;
+
+  container.innerHTML = "";
+
+  if(notes.length === 0){
+    container.innerHTML = `
+      <div class="empty" style="grid-column:1/-1">
+        <h3>📚 No notes available yet</h3>
+        <p>Notes for ${selectedClass} will appear here when they are added.</p>
+      </div>`;
+    return;
+  }
+
+  notes.forEach(note=>{
+    const card = document.createElement("article");
+    card.className = "note-card";
+
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = note.className + " • " + note.subject;
+
+    const title = document.createElement("h3");
+    title.textContent = note.title;
+
+    const meta = document.createElement("div");
+    meta.className = "note-meta";
+    meta.textContent = "ClassNotes UG learning material";
+
+    card.appendChild(tag);
+    card.appendChild(title);
+    card.appendChild(meta);
+
+    if(note.content){
+      const content = document.createElement("div");
+      content.className = "note-content";
+      content.textContent = note.content.length > 300
+        ? note.content.substring(0,300) + "..."
+        : note.content;
+      card.appendChild(content);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+
+    if(note.pdfId){
+      const pdfButton = document.createElement("button");
+      pdfButton.className = "action-btn";
+      pdfButton.textContent = "📄 Open PDF";
+      pdfButton.onclick = ()=>openPDF(note.pdfId);
+      actions.appendChild(pdfButton);
+    }
+
+    if(note.content){
+      const copyButton = document.createElement("button");
+      copyButton.className = "action-btn";
+      copyButton.textContent = "📋 Copy Notes";
+      copyButton.onclick = ()=>copyNote(note);
+      actions.appendChild(copyButton);
+    }
+
+    if(adminMode){
+      const deleteButton = document.createElement("button");
+      deleteButton.className = "action-btn delete-btn";
+      deleteButton.textContent = "🗑 Delete";
+      deleteButton.onclick = ()=>deleteNote(note.id);
+      actions.appendChild(deleteButton);
+    }
+
+    card.appendChild(actions);
+    container.appendChild(card);
+  });
+}
+
+/* Open a saved PDF */
+async function openPDF(id){
+  try{
+    const file = await getPDF(id);
+
+    if(!file){
+      alert("PDF file not found in this browser.");
+      return;
+    }
+
+    const url = URL.createObjectURL(file);
+    window.open(url,"_blank");
+
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }catch(error){
+    alert("Unable to open PDF: " + error.message);
+  }
+}
+
+/* Copy notes */
+async function copyNote(note){
+  const text = note.title + "\n\n" + note.content;
+
+  try{
+    await navigator.clipboard.writeText(text);
+    alert("Notes copied!");
+  }catch(error){
+    alert("Copy failed. Please select and copy the notes manually.");
+  }
+}
+
+/* Delete a note */
+async function deleteNote(id){
+  if(!adminMode)return;
+
+  const confirmed = confirm("Delete this note permanently?");
+  if(!confirmed)return;
+
+  const notes = getNotes();
+  const note = notes.find(item=>item.id === id);
+
+  if(note && note.pdfId){
+    await deletePDF(note.pdfId);
+  }
+
+  saveNotes(notes.filter(item=>item.id !== id));
+  renderNotes();
+}
+
+/* Add new note */
+document.getElementById("noteForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  if(!adminMode){
+    alert("Please log in as Admin first.");
+    return;
+  }
+
+  const className = document.getElementById("noteClass").value;
+  const subject = document.getElementById("noteSubject").value.trim();
+  const title = document.getElementById("noteTitle").value.trim();
+  const content = document.getElementById("noteContent").value.trim();
+  const pdfFile = document.getElementById("notePDF").files[0];
+
+  if(!title || !subject){
+    alert("Please enter the subject and title.");
+    return;
+  }
+
+  if(!content && !pdfFile){
+    alert("Add some notes or upload a PDF.");
+    return;
+  }
+
+  const id = "note_" + Date.now();
+  let pdfId = null;
+
+  try{
+    if(pdfFile){
+      pdfId = "pdf_" + id;
+      await savePDF(pdfId,pdfFile);
+    }
+
+    const note = {
+      id,
+      className,
+      subject,
+      title,
+      content,
+      pdfId,
+      createdAt:new Date().toISOString()
+    };
+
+    const notes = getNotes();
+    notes.unshift(note);
+    saveNotes(notes);
+
+    document.getElementById("noteForm").reset();
+
+    alert("Note successfully saved!");
+
+    renderNotes();
+  }catch(error){
+    alert("Could not save the note. " + error.message);
+  }
+});
+
+/* Start website */
+renderSubjects();
+renderNotes();
 </script>
 </body>
 </html>
