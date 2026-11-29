@@ -1,1 +1,1 @@
-# classnotes-ug
+# cooper notes-ug
