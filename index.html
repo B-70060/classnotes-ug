@@ -165,6 +165,40 @@ footer strong {color:white}
   console.log("ClassNotesUG connected to Supabase!");
 </script>
 
+<script>
+(async function () {
+  const status = document.createElement("div");
+
+  status.style.cssText =
+    "position:fixed;bottom:15px;left:15px;right:15px;" +
+    "padding:14px;background:#14213d;color:white;" +
+    "border-radius:10px;z-index:99999;text-align:center;" +
+    "font-family:Arial,sans-serif;";
+
+  status.textContent = "Checking ClassNotesUG connection...";
+  document.body.appendChild(status);
+
+  try {
+    const { data, error } =
+      await window.classNotesSupabase
+        .from("notes")
+        .select("id")
+        .limit(1);
+
+    if (error) throw error;
+
+    status.style.background = "#16834a";
+    status.textContent =
+      "Connected successfully! ClassNotesUG database is ready.";
+
+  } catch (error) {
+    status.style.background = "#b83232";
+    status.textContent =
+      "Connection error: " + error.message;
+  }
+})();
+</script>
+
 <body>
 
 <header>
