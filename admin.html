@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClassNotesUG | Admin Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#24324b}
+header{background:#101c35;color:white;padding:20px;text-align:center}
+main{max-width:650px;margin:35px auto;padding:15px}
+.panel{background:white;padding:25px;border-radius:14px;box-shadow:0 5px 20px #00000010}
+h2{margin-top:0;color:#101c35}
+input,select,textarea{width:100%;padding:13px;margin:9px 0 17px;border:1px solid #d5deeb;border-radius:8px;font-size:15px}
+button{background:#2563eb;color:white;border:0;padding:14px 20px;border-radius:8px;font-size:15px;font-weight:bold;width:100%;cursor:pointer}
+button:disabled{opacity:.6}
+#logout{background:#64748b;margin-top:15px}
+#message{padding:12px;border-radius:8px;margin:15px 0;display:none;overflow-wrap:anywhere}
+.hidden{display:none}
+label{font-weight:bold}
+small{color:#64748b}
+</style>
+</head>
+<body>
+
+<header>
+<h1>ClassNotesUG Admin</h1>
+<p>Manage and publish study materials</p>
+</header>
+
+<main>
+<div class="panel" id="loginPanel">
+<h2>Administrator Login</h2>
+<form id="loginForm">
+<label>Email address</label>
+<input id="email" type="email" required placeholder="Your administrator email">
+
+<label>Password</label>
+<input id="password" type="password" required placeholder="Your password">
+
+<button type="submit" id="loginButton">Sign In</button>
+</form>
+</div>
+
+<div class="panel hidden" id="dashboard">
+<h2>Upload Study Notes</h2>
+<p>Upload PDF materials for students.</p>
+
+<form id="uploadForm">
+
+<label>Notes title</label>
+<input id="title" required placeholder="Example: Introduction to Biology">
+
+<label>Class</label>
+<select id="className" required>
+<option value="">Choose class</option>
+<option value="S1">Senior One</option>
+<option value="S2">Senior Two</option>
+<option value="S3">Senior Three</option>
+<option value="S4">Senior Four</option>
+<option value="S5">Senior Five</option>
+<option value="S6">Senior Six</option>
+</select>
+
+<label>Subject</label>
+<input id="subject" required placeholder="Example: Biology">
+
+<label>Description</label>
+<textarea id="description" rows="3" placeholder="Brief description of these notes"></textarea>
+
+<label>Select PDF file</label>
+<input id="pdfFile" type="file" accept=".pdf,application/pdf" required>
+<small>PDF files only. Maximum size: 20 MB.</small>
+
+<br><br>
+<button type="submit" id="uploadButton">Upload and Publish Notes</button>
+</form>
+
+<button id="logout">Sign Out</button>
+</div>
+
+<div id="message"></div>
+</main>
+
+<script>
+const SUPABASE_URL = "https://ywuozhuptzbhwxhgcodz.supabase.co";
+
+// Use the SAME publishable key already used in your index.html.
+// Never put a secret or service_role key here.
+const SUPABASE_KEY = "sb_publishable_SySpVcn7tkLCq6EWWgxt1A_cDnFl-kb";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const loginPanel = document.getElementById("loginPanel");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+
+function showMessage(text, success = false) {
+  message.style.display = "block";
+  message.style.background = success ? "#dcfce7" : "#fee2e2";
+  message.style.color = success ? "#166534" : "#991b1b";
+  message.textContent = text;
+}
+
+async function openDashboard(session) {
+  if (!session) return;
+
+  const { data, error } = await db.rpc("is_classnotes_admin");
+
+  if (error || data !== true) {
+    await db.auth.signOut();
+    throw new Error("This account does not have administrator permission.");
+  }
+
+  loginPanel.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+  message.style.display = "none";
+}
+
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  button.textContent = "Signing in...";
+
+  try {
+    const { data, error } = await db.auth.signInWithPassword({
+      email: document.getElementById("email").value.trim(),
+      password: document.getElementById("password").value
+    });
+
+    if (error) throw error;
+
+    await openDashboard(data.session);
+    showMessage("Welcome to your admin dashboard!", true);
+
+  } catch (error) {
+    showMessage(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Sign In";
+  }
+});
+
+document.getElementById("uploadForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const button = document.getElementById("uploadButton");
+  button.disabled = true;
+  button.textContent = "Uploading...";
+
+  let uploadedPath = null;
+
+  try {
+    const { data: sessionData } = await db.auth.getSession();
+
+    if (!sessionData.session) {
+      throw new Error("Please sign in again.");
+    }
+
+    const { data: admin, error: adminError } =
+      await db.rpc("is_classnotes_admin");
+
+    if (adminError || admin !== true) {
+      throw new Error("Administrator permission required.");
+    }
+
+    const title = document.getElementById("title").value.trim();
+    const className = document.getElementById("className").value;
+    const subject = document.getElementById("subject").value.trim();
+    const description = document.getElementById("description").value.trim();
+    const file = document.getElementById("pdfFile").files[0];
+
+    if (!file || !file.name.toLowerCase().endsWith(".pdf")) {
+      throw new Error("Please select a PDF file.");
+    }
+
+    if (file.size > 20 * 1024 * 1024) {
+      throw new Error("The PDF must not exceed 20 MB.");
+    }
+
+    if (file.type && file.type !== "application/pdf") {
+      throw new Error("Please select a valid PDF file.");
+    }
+
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
+    uploadedPath = className + "/" + Date.now() + "-" + safeName;
+
+    const { error: uploadError } = await db.storage
+      .from("study-materials")
+      .upload(uploadedPath, file, {
+        contentType: "application/pdf",
+        upsert: false
+      });
+
+    if (uploadError) throw uploadError;
+
+    const { error: insertError } = await db
+      .from("notes")
+      .insert({
+        title: title,
+        class: className,
+        subject: subject,
+        description: description || null,
+        file_path: uploadedPath,
+        is_published: true
+      });
+
+    if (insertError) throw insertError;
+
+    showMessage("Success! Your notes have been published.", true);
+    document.getElementById("uploadForm").reset();
+
+  } catch (error) {
+    if (uploadedPath) {
+      await db.storage.from("study-materials").remove([uploadedPath]);
+    }
+    showMessage("Upload failed: " + error.message);
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Upload and Publish Notes";
+  }
+});
+
+document.getElementById("logout").addEventListener("click", async function() {
+  await db.auth.signOut();
+  dashboard.classList.add("hidden");
+  loginPanel.classList.remove("hidden");
+  showMessage("You have signed out.", true);
+});
+
+(async function() {
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    showMessage(error.message);
+    return;
+  }
+
+  if (data.session) {
+    try {
+      await openDashboard(data.session);
+    } catch (error) {
+      showMessage(error.message);
+    }
+  }
+})();
+</script>
+
+</body>
+</html>
