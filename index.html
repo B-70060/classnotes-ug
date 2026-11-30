@@ -242,7 +242,64 @@ footer a {
   .card, .panel {
     padding: 16px;
   }
+}/* CLASSNOTESUG HERO SECTION */
+.hero {
+  background: linear-gradient(135deg, #eaf4ff, #ffffff);
+  padding: 75px 20px;
+  text-align: center;
+  border-radius: 0 0 25px 25px;
 }
+
+.hero-content {
+  max-width: 850px;
+  margin: auto;
+}
+
+.hero-tag {
+  color: #1264b3;
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 6vw, 52px);
+  color: #123456;
+  font-weight: 800;
+  margin: 18px 0;
+}
+
+.hero-content > p:not(.hero-tag):not(.hero-note) {
+  font-size: 17px;
+  color: #53677d;
+  max-width: 680px;
+  margin: 0 auto 25px;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.hero-buttons a {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.hero-buttons .secondary {
+  background: white;
+  color: #1264b3;
+  border: 2px solid #1264b3;
+}
+
+.hero-note {
+  margin-top: 25px;
+  color: #1264b3;
+  font-weight: 600;
+  }
 </style>
 </head>
 
@@ -306,13 +363,31 @@ Starting database check...
 
 <main>
 <section class="hero" id="home">
-  <h1>Study Smarter with ClassNotesUG</h1>
-  <p>
-    Your learning companion. Discover study materials,
-    class notes and educational resources for secondary
-    school students across Uganda.
-  </p>
-  <a class="btn" href="#notes">Explore Study Materials →</a>
+  <div class="hero-content">
+    <p class="hero-tag">WELCOME TO CLASSNOTESUG</p>
+
+    <h1>Your Success Starts with the Right Notes.</h1>
+
+    <p>
+      Access quality study notes, revision materials and
+      learning resources for Senior One to Senior Six.
+      Learn smarter, prepare better and achieve more.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#materials" class="btn">
+        Explore Study Materials
+      </a>
+
+      <a href="#contact" class="btn secondary">
+        Contact Us
+      </a>
+    </div>
+
+    <p class="hero-note">
+      Supporting students across Uganda 🇺🇬
+    </p>
+  </div>
 </section>
 
 <section id="features">
