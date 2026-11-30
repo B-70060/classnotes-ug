@@ -299,6 +299,69 @@ footer a {
   margin-top: 25px;
   color: #1264b3;
   font-weight: 600;
+  }/* CLASS CARDS */
+#classes {
+  background: #ffffff;
+  text-align: center;
+}
+
+#classes h2 {
+  font-size: 30px;
+  color: #123456;
+}
+
+#classes > .container > p {
+  color: #64748b;
+  margin-bottom: 30px;
+}
+
+.class-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1000px;
+  margin: 30px auto;
+}
+
+.class-card {
+  background: #f0f6fc;
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+  padding: 25px 15px;
+  text-decoration: none;
+  color: #123456;
+  transition: 0.2s;
+}
+
+.class-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(18,52,86,0.12);
+}
+
+.class-card span {
+  display: inline-block;
+  background: #1264b3;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 50%;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.class-card h3 {
+  margin: 15px 0 5px;
+}
+
+.class-card p {
+  color: #64748b;
+  margin: 0;
+}
+
+@media (max-width: 650px) {
+  .class-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
   }
 </style>
 </head>
@@ -419,7 +482,50 @@ Starting database check...
     </div>
   </div>
 </section>
+<section id="classes">
+  <div class="container">
+    <h2>Explore Your Class</h2>
+    <p>Choose your class to find study materials.</p>
 
+    <div class="class-grid">
+      <a href="#notes" class="class-card">
+        <span>S1</span>
+        <h3>Senior One</h3>
+        <p>Explore S1 study notes</p>
+      </a>
+
+      <a href="#notes" class="class-card">
+        <span>S2</span>
+        <h3>Senior Two</h3>
+        <p>Explore S2 study notes</p>
+      </a>
+
+      <a href="#notes" class="class-card">
+        <span>S3</span>
+        <h3>Senior Three</h3>
+        <p>Explore S3 study notes</p>
+      </a>
+
+      <a href="#notes" class="class-card">
+        <span>S4</span>
+        <h3>Senior Four</h3>
+        <p>Explore S4 study notes</p>
+      </a>
+
+      <a href="#notes" class="class-card">
+        <span>S5</span>
+        <h3>Senior Five</h3>
+        <p>Explore S5 study notes</p>
+      </a>
+
+      <a href="#notes" class="class-card">
+        <span>S6</span>
+        <h3>Senior Six</h3>
+        <p>Explore S6 study notes</p>
+      </a>
+    </div>
+  </div>
+</section>
 <section id="notes">
   <div class="section-title">
     <h2>Explore Study Materials</h2>
