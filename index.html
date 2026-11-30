@@ -362,6 +362,41 @@ footer a {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
   }
+  }/* FLOATING WHATSAPP BUTTON */
+.whatsapp-float {
+  position: fixed;
+  bottom: 22px;
+  right: 18px;
+  z-index: 9999;
+  background: #25D366;
+  color: white !important;
+  padding: 14px 20px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.3s;
+}
+
+.whatsapp-float:hover {
+  background: #128C7E;
+  transform: translateY(-4px);
+}
+
+.whatsapp-float span {
+  font-size: 22px;
+}
+
+@media (max-width: 600px) {
+  .whatsapp-float {
+    bottom: 15px;
+    right: 12px;
+    padding: 12px 17px;
+  }
   }
 </style>
 </head>
@@ -691,6 +726,13 @@ classFilter.addEventListener("change", displayNotes);
 searchInput.addEventListener("input", displayNotes);
 loadNotes();
 </script>
-
+<a
+  href="https://wa.me/256768003631?text=Hello%20ClassNotesUG,%20I%20need%20help."
+  class="whatsapp-float"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat with ClassNotesUG on WhatsApp">
+  <span>☏</span> WhatsApp
+</a>
 </body>
 </html>
