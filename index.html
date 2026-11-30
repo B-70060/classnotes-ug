@@ -145,6 +145,103 @@ footer strong {color:white}
   nav {justify-content:center}
   .hero {padding:58px 6%}
   section {padding:42px 5%}
+}/* CLASSNOTESUG MODERN BLUE & WHITE THEME */
+:root {
+  --cn-blue: #1264b3;
+  --cn-dark: #123456;
+  --cn-light: #f0f6fc;
+  --cn-white: #ffffff;
+  --cn-text: #26384a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cn-light);
+  color: var(--cn-text);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+header {
+  background: var(--cn-white);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+nav a {
+  color: var(--cn-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--cn-blue);
+}
+
+h1, h2, h3 {
+  color: var(--cn-dark);
+  line-height: 1.25;
+}
+
+button, .btn {
+  background: var(--cn-blue);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover, .btn:hover {
+  background: #0b4d8c;
+}
+
+section {
+  padding-top: 35px;
+  padding-bottom: 35px;
+}
+
+.card, .panel {
+  background: white;
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 4px 18px rgba(18,52,86,0.08);
+  border: 1px solid #e1eaf3;
+}
+
+input, select, textarea {
+  border: 1px solid #cbd8e6;
+  border-radius: 8px;
+  padding: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+footer {
+  background: var(--cn-dark);
+  color: white;
+  padding: 30px 20px;
+}
+
+footer a {
+  color: white;
+}
+
+@media (max-width: 600px) {
+  section {
+    padding: 24px 15px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  .card, .panel {
+    padding: 16px;
+  }
 }
 </style>
 </head>
