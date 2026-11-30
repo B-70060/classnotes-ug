@@ -335,8 +335,35 @@ const searchInput = document.getElementById("searchInput");
 
 // Study materials will be connected to shared online
 // storage in the next development stage.
-const notes = [];
+let notes = [];
+async function loadNotes() {
+  const list = document.getElementById("notesList");
 
+  list.textContent = "Loading study materials...";
+
+  try {
+    const { data, error } = await window.classNotesSupabase
+      .from("notes")
+      .select("id, title, class, subject, description, file_path")
+      .eq("is_published", true)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    notes = data.map(note => ({
+      ...note,
+      url: window.classNotesSupabase
+        .storage
+        .from("study-materials")
+        .getPublicUrl(note.file_path).data.publicUrl
+    }));
+
+    displayNotes();
+
+  } catch (error) {
+    list.textContent = "Could not load notes: " + error.message;
+  }
+  }
 function displayNotes() {
   const list = document.getElementById("notesList");
   const selectedClass = classFilter.value;
@@ -384,7 +411,7 @@ function displayNotes() {
 
 classFilter.addEventListener("change", displayNotes);
 searchInput.addEventListener("input", displayNotes);
-displayNotes();
+loadNotes();
 </script>
 
 </body>
