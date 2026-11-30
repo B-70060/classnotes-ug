@@ -149,20 +149,21 @@ footer strong {color:white}
 </style>
 </head>
 
+<body>
+
 <!-- ClassNotesUG Supabase connection -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-  const CLASSNOTES_URL = "https://ywuozhuptzbhwxhgcodz.supabase.co/rest/v1/";
-  const CLASSNOTES_KEY = "sb_publishable_SySpVcn7tkLCq6EWWgxt1A_cDnFl-kb";
+const CLASSNOTES_URL = "https://ywuozhuptzbhwxhgcodz.supabase.co";
+const CLASSNOTES_KEY = "YOUR_EXISTING_PUBLISHABLE_KEY";
 
-  window.classNotesSupabase =
-    window.supabase.createClient(
-      CLASSNOTES_URL,
-      CLASSNOTES_KEY
-    );
+window.classNotesSupabase = window.supabase.createClient(
+  CLASSNOTES_URL,
+  CLASSNOTES_KEY
+);
 
-  console.log("ClassNotesUG connected to Supabase!");
+console.log("ClassNotesUG Supabase initialized");
 </script>
 
 <script>
@@ -172,34 +173,27 @@ footer strong {color:white}
   status.style.cssText =
     "position:fixed;bottom:15px;left:15px;right:15px;" +
     "padding:14px;background:#14213d;color:white;" +
-    "border-radius:10px;z-index:99999;text-align:center;" +
-    "font-family:Arial,sans-serif;";
+    "border-radius:10px;z-index:99999;text-align:center;";
 
-  status.textContent = "Checking ClassNotesUG connection...";
+  status.textContent = "Checking database...";
   document.body.appendChild(status);
 
   try {
-    const { data, error } =
-      await window.classNotesSupabase
-        .from("notes")
-        .select("id")
-        .limit(1);
+    const { error } = await window.classNotesSupabase
+      .from("notes")
+      .select("id")
+      .limit(1);
 
     if (error) throw error;
 
     status.style.background = "#16834a";
-    status.textContent =
-      "Connected successfully! ClassNotesUG database is ready.";
-
+    status.textContent = "ClassNotesUG database connected!";
   } catch (error) {
     status.style.background = "#b83232";
-    status.textContent =
-      "Connection error: " + error.message;
+    status.textContent = "Database error: " + error.message;
   }
 })();
 </script>
-
-<body>
 
 <header>
   <div class="logo">ClassNotes<span>UG</span></div>
