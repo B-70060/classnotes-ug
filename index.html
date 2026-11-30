@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101c35">
+<title>ClassNotesUG | Study Smarter</title>
+<meta name="description" content="ClassNotesUG provides study notes and learning resources for Ugandan students from Senior One to Senior Six.">
+
+<style>
+:root {
+  --blue:#2563eb;
+  --navy:#101c35;
+  --light:#f4f7fc;
+  --white:#ffffff;
+  --text:#24324b;
+  --muted:#718096;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+}
+header {
+  background:var(--navy);
+  color:white;
+  padding:18px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo {font-size:23px;font-weight:800}
+.logo span {color:#60a5fa}
+nav {display:flex;gap:18px;flex-wrap:wrap}
+nav a {
+  color:#e2e8f0;
+  text-decoration:none;
+  font-size:14px;
+}
+nav a:hover {color:#60a5fa}
+.hero {
+  background:linear-gradient(130deg,#101c35,#1d4ed8);
+  color:white;
+  padding:75px 7%;
+  text-align:center;
+}
+.hero h1 {
+  font-size:clamp(32px,6vw,54px);
+  margin:0 0 16px;
+}
+.hero p {
+  max-width:650px;
+  margin:0 auto 27px;
+  color:#dbeafe;
+  line-height:1.7;
+}
+.btn {
+  display:inline-block;
+  padding:14px 23px;
+  border-radius:9px;
+  background:white;
+  color:#1d4ed8;
+  font-weight:bold;
+  text-decoration:none;
+  border:0;
+  cursor:pointer;
+}
+.btn.blue {background:var(--blue);color:white}
+section {padding:55px 7%}
+.section-title {text-align:center;margin-bottom:30px}
+.section-title h2 {font-size:29px;margin-bottom:9px}
+.section-title p {color:var(--muted)}
+.features {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:18px;
+}
+.feature,.panel {
+  background:white;
+  padding:23px;
+  border-radius:15px;
+  box-shadow:0 5px 22px #1725540b;
+}
+.feature h3 {margin:12px 0 8px}
+.feature p {color:var(--muted);line-height:1.6}
+.symbol {font-size:30px}
+#notes {background:#fff}
+.controls {
+  max-width:700px;
+  margin:0 auto 25px;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+input,select {
+  padding:14px;
+  border:1px solid #dce3ef;
+  border-radius:9px;
+  font-size:15px;
+  background:white;
+}
+.controls input {flex:1;min-width:190px}
+.controls select {flex:1;min-width:150px}
+.empty {
+  text-align:center;
+  padding:35px 15px;
+  color:var(--muted);
+  background:var(--light);
+  border-radius:12px;
+}
+.empty strong {display:block;color:var(--text);margin-bottom:8px}
+.resource-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+}
+.resource {
+  padding:22px;
+  background:white;
+  border:1px solid #e5eaf3;
+  border-radius:13px;
+}
+.resource p {color:var(--muted);line-height:1.6}
+.account {
+  background:#eaf1ff;
+  text-align:center;
+}
+.account .panel {max-width:650px;margin:auto}
+footer {
+  background:var(--navy);
+  color:#cbd5e1;
+  text-align:center;
+  padding:28px 15px;
+  line-height:1.8;
+}
+footer strong {color:white}
+@media(max-width:600px) {
+  header {justify-content:center}
+  nav {justify-content:center}
+  .hero {padding:58px 6%}
+  section {padding:42px 5%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ClassNotes<span>UG</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#features">About</a>
+    <a href="#notes">Study Notes</a>
+    <a href="#resources">Resources</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <h1>Study Smarter with ClassNotesUG</h1>
+  <p>
+    Your learning companion. Discover study materials,
+    class notes and educational resources for secondary
+    school students across Uganda.
+  </p>
+  <a class="btn" href="#notes">Explore Study Materials →</a>
+</section>
+
+<section id="features">
+  <div class="section-title">
+    <h2>Everything You Need to Learn</h2>
+    <p>Making education resources easier to access.</p>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <div class="symbol">📚</div>
+      <h3>Study Notes</h3>
+      <p>Find learning materials organized by class and subject.</p>
+    </div>
+    <div class="feature">
+      <div class="symbol">📥</div>
+      <h3>Easy Downloads</h3>
+      <p>Access downloadable study materials when they are available.</p>
+    </div>
+    <div class="feature">
+      <div class="symbol">🎓</div>
+      <h3>Learning Resources</h3>
+      <p>Discover useful tools to support your studies.</p>
+    </div>
+    <div class="feature">
+      <div class="symbol">🌍</div>
+      <h3>For Ugandan Students</h3>
+      <p>Learning support for Senior One through Senior Six.</p>
+    </div>
+  </div>
+</section>
+
+<section id="notes">
+  <div class="section-title">
+    <h2>Explore Study Materials</h2>
+    <p>Choose your class and search for learning materials.</p>
+  </div>
+
+  <div class="controls">
+    <select id="classFilter" aria-label="Select class">
+      <option value="all">All Classes</option>
+      <option value="S1">Senior One</option>
+      <option value="S2">Senior Two</option>
+      <option value="S3">Senior Three</option>
+      <option value="S4">Senior Four</option>
+      <option value="S5">Senior Five</option>
+      <option value="S6">Senior Six</option>
+    </select>
+    <input id="searchInput" type="search"
+      placeholder="Search notes or subjects..."
+      aria-label="Search study materials">
+  </div>
+
+  <div id="notesList" class="empty">
+    <strong>📖 Your study library</strong>
+    New study materials will appear here when they
+    are added to the online notes library.
+  </div>
+</section>
+
+<section id="resources">
+  <div class="section-title">
+    <h2>Online Learning Resources</h2>
+    <p>Build good study habits and keep learning.</p>
+  </div>
+  <div class="resource-grid">
+    <div class="resource">
+      <h3>📅 Study Planning</h3>
+      <p>Create a daily timetable and give every subject enough attention.</p>
+    </div>
+    <div class="resource">
+      <h3>✍️ Revision</h3>
+      <p>Review your notes regularly and practise answering questions.</p>
+    </div>
+    <div class="resource">
+      <h3>💡 Study Tips</h3>
+      <p>Set learning goals, take breaks and track your progress.</p>
+    </div>
+  </div>
+</section>
+
+<section class="account" id="accounts">
+  <div class="panel">
+    <h2>Student & Admin Accounts</h2>
+    <p>
+      Student registration, secure login and the
+      administrator dashboard are planned for the
+      next development stage.
+    </p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-title">
+    <h2>Contact ClassNotesUG</h2>
+    <p>Have a question or suggestion? We'd love to hear from you.</p>
+  </div>
+  <div class="panel" style="max-width:600px;margin:auto;text-align:center">
+    <p>Our contact details will be published here soon.</p>
+    <p>Thank you for being part of ClassNotesUG!</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>ClassNotesUG</strong><br>
+  Learn. Grow. Succeed.<br>
+  © <span id="year"></span> ClassNotesUG. All rights reserved.
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+const classFilter = document.getElementById("classFilter");
+const searchInput = document.getElementById("searchInput");
+
+// Study materials will be connected to shared online
+// storage in the next development stage.
+const notes = [];
+
+function displayNotes() {
+  const list = document.getElementById("notesList");
+  const selectedClass = classFilter.value;
+  const query = searchInput.value.toLowerCase().trim();
+
+  const filtered = notes.filter(note =>
+    (selectedClass === "all" || note.class === selectedClass) &&
+    (note.title.toLowerCase().includes(query) ||
+     note.subject.toLowerCase().includes(query))
+  );
+
+  if (!filtered.length) {
+    list.className = "empty";
+    list.innerHTML = `
+      <strong>📖 No study materials available yet</strong>
+      Your selected search has no matching notes.
+      Please check again later.
+    `;
+    return;
+  }
+
+  list.className = "resource-grid";
+  list.replaceChildren();
+
+  filtered.forEach(note => {
+    const card = document.createElement("div");
+    card.className = "resource";
+
+    const title = document.createElement("h3");
+    title.textContent = note.title;
+
+    const details = document.createElement("p");
+    details.textContent = note.class + " • " + note.subject;
+
+    const link = document.createElement("a");
+    link.className = "btn blue";
+    link.href = note.url;
+    link.textContent = "Download notes";
+    link.download = "";
+
+    card.append(title, details, link);
+    list.appendChild(card);
+  });
+}
+
+classFilter.addEventListener("change", displayNotes);
+searchInput.addEventListener("input", displayNotes);
+displayNotes();
+</script>
+
+</body>
+</html>
