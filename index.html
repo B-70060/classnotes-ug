@@ -152,34 +152,34 @@ footer strong {color:white}
 <body>
 
 <!-- ClassNotesUG Supabase connection -->
+<div id="databaseStatus"
+style="position:fixed;bottom:15px;left:15px;right:15px;
+padding:14px;background:#14213d;color:white;
+border-radius:10px;z-index:99999;text-align:center;">
+Starting database check...
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const CLASSNOTES_URL = "https://ywuozhuptzbhwxhgcodz.supabase.co";
-const CLASSNOTES_KEY = "sb_publishable_SySpVcn7tkLCq6EWWgxt1A_cDnFl-kb";
-
-window.classNotesSupabase = window.supabase.createClient(
-  CLASSNOTES_URL,
-  CLASSNOTES_KEY
-);
-
-console.log("ClassNotesUG Supabase initialized");
-</script>
-
-<script>
 (async function () {
-  const status = document.createElement("div");
-
-  status.style.cssText =
-    "position:fixed;bottom:15px;left:15px;right:15px;" +
-    "padding:14px;background:#14213d;color:white;" +
-    "border-radius:10px;z-index:99999;text-align:center;";
-
-  status.textContent = "Checking database...";
-  document.body.appendChild(status);
+  const status = document.getElementById("databaseStatus");
 
   try {
-    const { error } = await window.classNotesSupabase
+    if (!window.supabase) {
+      throw new Error("Supabase library did not load.");
+    }
+
+    const client = window.supabase.createClient(
+      "https://ywuozhuptzbhwxhgcodz.supabase.co",
+      "sb_publishable_SySpVcn7tkLCq6EWWgxt1A_cDnFl-kb"
+    );
+
+    window.classNotesSupabase = client;
+
+    status.textContent = "Checking database...";
+
+    const { error } = await client
       .from("notes")
       .select("id")
       .limit(1);
@@ -188,6 +188,7 @@ console.log("ClassNotesUG Supabase initialized");
 
     status.style.background = "#16834a";
     status.textContent = "ClassNotesUG database connected!";
+
   } catch (error) {
     status.style.background = "#b83232";
     status.textContent = "Database error: " + error.message;
