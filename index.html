@@ -149,6 +149,22 @@ footer strong {color:white}
 </style>
 </head>
 
+<!-- ClassNotesUG Supabase connection -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+  const CLASSNOTES_URL = "https://ywuozhuptzbhwxhgcodz.supabase.co/rest/v1/";
+  const CLASSNOTES_KEY = "sb_publishable_SySpVcn7tkLCq6EWWgxt1A_cDnFl-kb";
+
+  window.classNotesSupabase =
+    window.supabase.createClient(
+      CLASSNOTES_URL,
+      CLASSNOTES_KEY
+    );
+
+  console.log("ClassNotesUG connected to Supabase!");
+</script>
+
 <body>
 
 <header>
