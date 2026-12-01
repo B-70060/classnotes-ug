@@ -504,6 +504,49 @@ Starting database check...
   </div>
 </section>
 
+<script>
+const registerForm = document.getElementById("studentRegisterForm");
+
+registerForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const message = document.getElementById("registrationMessage");
+  const client = window.classNotesSupabase;
+
+  const fullName = document.getElementById("studentName").value.trim();
+  const email = document.getElementById("studentEmail").value.trim();
+  const studentClass = document.getElementById("studentClass").value;
+  const password = document.getElementById("studentPassword").value;
+
+  if (!client) {
+    message.textContent = "Database connection unavailable.";
+    return;
+  }
+
+  message.textContent = "Creating your account...";
+
+  const { data, error } = await client.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      data: {
+        full_name: fullName,
+        class: studentClass
+      }
+    }
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = "Account created successfully! Welcome to ClassNotesUG.";
+
+  registerForm.reset();
+});
+</script>
+
 <section id="features">
   <div class="section-title">
     <h2>Everything You Need to Learn</h2>
