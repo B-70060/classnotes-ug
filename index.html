@@ -767,5 +767,48 @@ loadNotes();
   aria-label="Chat with ClassNotesUG on WhatsApp">
   <span>☏</span> WhatsApp
 </a>
+<!-- CLASSNOTESUG STUDENT REGISTRATION -->
+<section id="student-registration" class="registration-section">
+  <h2>Join ClassNotesUG</h2>
+  <p>Create your student account to access learning materials.</p>
+
+  <form id="studentRegisterForm">
+    <input
+      type="text"
+      id="studentName"
+      placeholder="Full Name"
+      required
+    >
+
+    <input
+      type="email"
+      id="studentEmail"
+      placeholder="Email Address"
+      required
+    >
+
+    <select id="studentClass" required>
+      <option value="">Select Your Class</option>
+      <option value="S1">Senior One</option>
+      <option value="S2">Senior Two</option>
+      <option value="S3">Senior Three</option>
+      <option value="S4">Senior Four</option>
+      <option value="S5">Senior Five</option>
+      <option value="S6">Senior Six</option>
+    </select>
+
+    <input
+      type="password"
+      id="studentPassword"
+      placeholder="Create Password (minimum 8 characters)"
+      minlength="8"
+      required
+    >
+
+    <button type="submit">Create Student Account</button>
+    <p id="registrationMessage"></p>
+  </form>
+</section>
+
 </body>
 </html>
