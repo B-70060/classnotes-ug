@@ -397,7 +397,24 @@ footer a {
     right: 12px;
     padding: 12px 17px;
   }
-  }
+  }/* Hide the notes library until a class is selected */
+#notes {
+  display: none;
+}
+
+#notes.library-visible {
+  display: block;
+}
+
+#notes .section-title h2 {
+  color: #1264b3;
+  }#notes {
+  display: none;
+}
+
+#notes.library-visible {
+  display: block;
+    }
 </style>
 </head>
 
@@ -521,38 +538,38 @@ Starting database check...
     <h2>Explore Your Class</h2>
     <p>Choose your class to find study materials.</p>
 
-    <div class="class-grid">
-      <a href="#notes" class="class-card">
+  <a href="#notes" class="class-card" data-class="S1">
+  
         <span>S1</span>
         <h3>Senior One</h3>
         <p>Explore S1 study notes</p>
       </a>
 
-      <a href="#notes" class="class-card">
+      <a href="#notes" class="class-card" data-class="S2">
         <span>S2</span>
         <h3>Senior Two</h3>
         <p>Explore S2 study notes</p>
       </a>
 
-      <a href="#notes" class="class-card">
+      <a href="#notes" class="class-card" data-class="S3">
         <span>S3</span>
         <h3>Senior Three</h3>
         <p>Explore S3 study notes</p>
       </a>
 
-      <a href="#notes" class="class-card">
+      <a href="#notes" class="class-card" data-class="S4">
         <span>S4</span>
         <h3>Senior Four</h3>
         <p>Explore S4 study notes</p>
       </a>
 
-      <a href="#notes" class="class-card">
+      <a href="#notes" class="class-card" data-class="S5">
         <span>S5</span>
         <h3>Senior Five</h3>
         <p>Explore S5 study notes</p>
       </a>
 
-      <a href="#notes" class="class-card">
+      <a href="#notes" class="class-card" data-class="S6">
         <span>S6</span>
         <h3>Senior Six</h3>
         <p>Explore S6 study notes</p>
@@ -644,7 +661,24 @@ document.getElementById("year").textContent =
 
 const classFilter = document.getElementById("classFilter");
 const searchInput = document.getElementById("searchInput");
+// Open the selected class library
+document.querySelectorAll(".class-card").forEach(card => {
+  card.addEventListener("click", function () {
+    const selectedClass = this.dataset.class;
 
+    classFilter.value = selectedClass;
+
+    const notesSection = document.getElementById("notes");
+    notesSection.classList.add("library-visible");
+
+    notesSection.querySelector("h2").textContent =
+      selectedClass + " Study Materials";
+
+    displayNotes();
+
+    window.location.hash = "notes";
+  });
+});
 // Study materials will be connected to shared online
 // storage in the next development stage.
 let notes = [];
